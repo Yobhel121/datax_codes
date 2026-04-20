@@ -1,0 +1,75 @@
+{
+    "job": {
+        "setting": {
+            "speed": {
+                 "channel": 3
+            },
+            "errorLimit": {
+                "record": 0,
+                "percentage": 0.02
+            }
+        },
+        "content": [
+
+                {
+                    "reader": {
+                        "name": "mysqlreader",
+                        "parameter": {
+                            "username": "root",
+                            "password": "HmhFtgord#5#",
+                            "connection": [
+                                {
+                                    "querySql": [
+                                        "select * from etl_task where date_format(update_time,'%Y-%m-%d') = '2024-11-15'"
+                                    ],
+                                    "jdbcUrl": [
+                                        "jdbc:mysql://10.21.4.10:3306/express"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+
+                "writer": {
+                    "name": "mysqlwriter",
+                    "parameter": {
+                        "writeMode": "insert",
+                        "username": "zzy",
+                        "password": "hPb!CxXf63",
+                        "column": [
+                            "chuku_order",
+                            "chuku_time",
+                            "wuliu_order",
+                            "kdgs",
+                            "kdgs_code",
+                            "mobile",
+                            "fencang_num",
+                            "wuliuzhuangtai",
+                            "tiaoshu",
+                            "fachushijian",
+                            "zuixinshijian",
+                            "zuihouwuliu",
+                            "xiangxiwuliu",
+                            "chaxunshijian",
+                            "dingdanhao",
+                            "create_time",
+                            "update_time"
+
+                        ],
+                        "preSql": [
+                            "delete from etl_task where date_format(update_time,'%Y-%m-%d') = '2024-11-15'"
+                        ],
+                        "connection": [
+                            {
+                                "jdbcUrl": "jdbc:mysql://amv-bp1v34r5ni2yq7qi100002990o.ads.aliyuncs.com:3306/zzy",
+                                "table": [
+                                    "etl_task"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            }
+        ]
+    }
+}

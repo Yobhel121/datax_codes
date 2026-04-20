@@ -1,0 +1,59 @@
+{
+    "job": {
+        "setting": {
+            "speed": {
+                 "channel": 3
+            },
+            "errorLimit": {
+                "record": 0,
+                "percentage": 0.02
+            }
+        },
+        "content": [
+
+                {
+                    "reader": {
+                        "name": "mysqlreader",
+                        "parameter": {
+                            "username": "root",
+                            "password": "root",
+                            "connection": [
+                                {
+                                    "querySql": [
+                                        "select id,concat(name,age) from student"
+                                    ],
+                                    "jdbcUrl": [
+                                        "jdbc:mysql://127.0.0.1:3306/kettle"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+
+                "writer": {
+                    "name": "mysqlwriter",
+                    "parameter": {
+                        "writeMode": "insert",
+                        "username": "root",
+                        "password": "root",
+                        "column": [
+                            "id",
+                            "name"
+                        ],
+                        "preSql": [
+                            "delete from student2"
+                        ],
+                        "connection": [
+                            {
+                                "jdbcUrl": "jdbc:mysql://127.0.0.1:3306/kettle",
+                                "table": [
+                                    "student2"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            }
+        ]
+    }
+}
